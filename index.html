@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akart Gráfica | Soluções Gráficas Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .hero-shape {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .category-tab.active {
+            background-color: #0ea5e9;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Modal Styles */
+        #discountModal {
+            display: none;
+            z-index: 2000;
+        }
+
+        .animate-modal {
+            animation: modalFade 0.5s ease-out forwards;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+
+    <!-- Modal de Desconto (Popup após 30s) -->
+    <div id="discountModal" class="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] max-w-4xl w-full overflow-hidden shadow-2xl relative animate-modal flex flex-col md:flex-row">
+            <!-- Botão de Fechar -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-20 bg-white/80 backdrop-blur p-2 rounded-full text-slate-900 hover:bg-white transition-all">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Lado da Imagem -->
+            <div class="md:w-1/2 h-64 md:h-auto relative">
+                <img src="https://i.imgur.com/XNN4I8r.jpeg" alt="Mulher exibindo quadros" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent md:hidden"></div>
+            </div>
+
+            <!-- Lado do Conteúdo -->
+            <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-center md:text-left">
+                <div class="bg-red-50 text-red-600 inline-block px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] mb-6 self-center md:self-start">
+                    Oferta Limitada ⏳
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-4 uppercase leading-tight">SÓ TENS 26 HORAS PARA APROVEITAR A PROMOÇÃO!</h2>
+                
+                <div class="bg-slate-50 rounded-2xl p-6 mb-8 border border-slate-100">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-1">
+                        <span class="text-slate-400 line-through text-lg font-medium">1.200mts</span>
+                        <div class="bg-green-100 text-green-700 px-2 py-0.5 rounded-lg font-bold text-xs uppercase">37.5% OFF</div>
+                    </div>
+                    <p class="text-4xl md:text-5xl font-black text-sky-500 mb-2">750mts</p>
+                    <p class="font-bold text-slate-800 uppercase tracking-wide text-xs">Quadro Triplo Personalizado</p>
+                </div>
+
+                <a href="https://wa.me/258848181015?text=Olá Akart Gráfica! Quero aproveitar a promoção das 26 horas: Quadro Triplo por 750mts." 
+                   class="inline-flex items-center justify-center gap-3 w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-sky-500 transition-all shadow-xl shadow-slate-200">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Garantir no WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/258848181015?text=Olá Akart Gráfica! Gostaria de solicitar um orçamento para um projeto personalizado." 
+       target="_blank" 
+       class="whatsapp-float bg-green-500 text-white p-4 rounded-full shadow-2xl flex items-center justify-center group">
+        <span class="absolute right-full mr-4 bg-white text-slate-900 px-4 py-2 rounded-xl text-sm font-bold shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-slate-100">
+            Como podemos ajudar?
+        </span>
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- Navegação -->
+    <nav class="glass-nav fixed top-0 w-full z-[100] border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <img src="https://i.imgur.com/yZ8JCeS.png" alt="Akart Logo" class="h-10 w-auto">
+                <span class="font-extrabold text-xl tracking-tighter uppercase">AK ART <span class="text-sky-500">GRÁFICA</span></span>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-10">
+                <button onclick="showPage('home')" class="nav-link text-sm font-semibold hover:text-sky-500 transition text-sky-500">Início</button>
+                <button onclick="showPage('sobre')" class="nav-link text-sm font-semibold hover:text-sky-500 transition text-slate-700">Quem Somos</button>
+                <button onclick="showPage('catalogo')" class="nav-link text-sm font-semibold hover:text-sky-500 transition text-slate-700">Catálogo</button>
+                <a href="https://wa.me/258848181015?text=Olá! Gostaria de pedir um orçamento." target="_blank" class="bg-slate-900 text-white px-7 py-3 rounded-xl text-sm font-bold hover:bg-sky-600 transition-all">Orçamento</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PÁGINA INICIAL -->
+    <div id="page-home" class="page-container">
+        <!-- Hero Section -->
+        <section class="relative pt-32 lg:pt-48 pb-32 hero-shape bg-slate-50 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16 relative z-10">
+                <div class="flex-1 text-center lg:text-left" data-aos="fade-right">
+                    <h1 class="text-5xl lg:text-7xl font-black leading-[1.05] mb-8 text-slate-900">
+                        Sua marca, nossa <span class="text-sky-500 italic">obra-prima.</span>
+                    </h1>
+                    <p class="text-slate-500 text-lg lg:text-xl mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Líderes em serigrafia e brindes personalizados em Maputo. Criamos produtos que elevam o seu negócio.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <button onclick="showPage('catalogo')" class="px-10 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-sky-600 transition-all flex items-center gap-3">
+                            Ver Portfólio <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                        </button>
+                        <a href="https://wa.me/258848181015?text=Olá Akart Gráfica! Gostaria de conversar sobre um projeto." class="px-10 py-4 bg-white border border-slate-200 text-slate-900 rounded-2xl font-bold hover:bg-slate-50 transition-all">Falar com Consultor</a>
+                    </div>
+                </div>
+                <div class="flex-1" data-aos="zoom-in">
+                    <img src="https://i.imgur.com/PoaBmWS.jpeg" alt="Hero Art" class="rounded-[2.5rem] shadow-2xl border-8 border-white w-full object-cover aspect-[4/3]">
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview do Catálogo (3 Produtos Sorteados/Fixos) -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex justify-between items-end mb-16">
+                    <div>
+                        <h2 class="text-sky-500 font-bold uppercase tracking-widest text-xs mb-2">Trabalhos Recentes</h2>
+                        <h3 class="text-4xl font-black text-slate-900">Destaques do Catálogo</h3>
+                    </div>
+                    <button onclick="showPage('catalogo')" class="hidden md:flex items-center gap-2 text-sky-500 font-bold hover:gap-4 transition-all">
+                        Explorar Tudo <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Produto 1 -->
+                    <div class="group cursor-pointer" onclick="showPage('catalogo')" data-aos="fade-up">
+                        <div class="relative rounded-[2rem] overflow-hidden mb-6 bg-slate-100 aspect-square">
+                            <img src="https://i.imgur.com/cDwkiH9.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 text-center">Quadros Decorativos</h4>
+                        <p class="text-slate-500 text-sm italic uppercase tracking-wider text-center">Presente Perfeito</p>
+                    </div>
+                    <!-- Produto 2 -->
+                    <div class="group cursor-pointer" onclick="showPage('catalogo')" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative rounded-[2rem] overflow-hidden mb-6 bg-slate-100 aspect-square">
+                            <img src="https://i.imgur.com/T1ecYIU.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 text-center">Relógios de Parede</h4>
+                        <p class="text-slate-500 text-sm italic uppercase tracking-wider text-center">Presente Perfeito</p>
+                    </div>
+                    <!-- Produto 3 -->
+                    <div class="group cursor-pointer" onclick="showPage('catalogo')" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative rounded-[2rem] overflow-hidden mb-6 bg-slate-100 aspect-square">
+                            <img src="https://i.imgur.com/PoaBmWS.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 text-center">Serigrafia Premium</h4>
+                        <p class="text-slate-500 text-sm italic uppercase tracking-wider text-center">Corporativo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA WhatsApp Section -->
+        <section class="py-20 px-6">
+            <div class="max-w-7xl mx-auto bg-slate-950 rounded-[3rem] p-10 md:p-20 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 blur-[100px] rounded-full"></div>
+                <h3 class="text-3xl md:text-5xl font-black text-white mb-8 relative z-10">Tem um projeto em mente? <br><span class="text-sky-500">Vamos criar algo único!</span></h3>
+                <a href="https://wa.me/258848181015?text=Olá Akart Gráfica! Tenho uma ideia de projeto e gostaria de saber os preços." 
+                   class="inline-flex items-center gap-4 bg-sky-500 text-white px-12 py-5 rounded-2xl font-black text-lg hover:bg-white hover:text-slate-900 transition-all relative z-10">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    Falar via WhatsApp
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- PÁGINA QUEM SOMOS -->
+    <div id="page-sobre" class="page-container hidden-section pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-sky-500 font-bold uppercase tracking-widest text-xs mb-4">A nossa essência</h2>
+                    <h3 class="text-4xl md:text-6xl font-black text-slate-900 mb-8 leading-tight">Elevando o design em Maputo desde o primeiro traço.</h3>
+                    <p class="text-slate-500 text-lg mb-6 leading-relaxed">A Ak Art Gráfica é mais do que uma empresa de impressão. Somos um estúdio criativo focado em transformar identidades visuais através de técnicas de serigrafia de luxo e brindes personalizados de alta qualidade.</p>
+                    <p class="text-slate-500 text-lg mb-10 leading-relaxed">Localizados no Sonital Plaza, em Infulene A, trabalhamos diariamente para garantir que cada quadro, cada t-shirt e cada brinde seja uma peça de arte exclusiva para os nossos clientes.</p>
+                    
+                    <div class="grid grid-cols-2 gap-8 border-t pt-10 border-slate-100">
+                        <div>
+                            <p class="text-4xl font-black text-sky-500">100%</p>
+                            <p class="font-bold text-slate-900">Satisfação</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-black text-sky-500">+500</p>
+                            <p class="font-bold text-slate-900">Projetos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <img src="https://i.imgur.com/rsefoHA.jpeg" class="rounded-[3rem] shadow-2xl w-full h-[600px] object-cover" alt="Nossa Fábrica">
+                    <div class="absolute -bottom-6 -left-6 bg-sky-500 text-white p-8 rounded-[2rem] shadow-xl">
+                        <i data-lucide="award" class="w-12 h-12 mb-4"></i>
+                        <p class="font-bold text-xl leading-tight">Qualidade <br>Premium</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA CATÁLOGO DEDICADA -->
+    <div id="page-catalogo" class="page-container hidden-section pt-32 pb-24 bg-slate-50 min-h-screen">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-6xl font-black text-slate-900 mb-6">Nosso Portfólio</h2>
+                <p class="text-slate-500 text-lg max-w-2xl mx-auto">Explore todos os nossos produtos. Clique na imagem para ver em detalhe.</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="flex flex-wrap justify-center gap-3 mb-16">
+                <button onclick="filterCatalog('todos')" class="filter-btn active bg-slate-900 text-white px-8 py-3 rounded-2xl text-sm font-bold shadow-md transition-all">Todos</button>
+                <button onclick="filterCatalog('presente')" class="filter-btn bg-white text-slate-600 px-8 py-3 rounded-2xl text-sm font-bold shadow-sm transition-all hover:bg-sky-50">Presente Perfeito</button>
+                <button onclick="filterCatalog('corporativo')" class="filter-btn bg-white text-slate-600 px-8 py-3 rounded-2xl text-sm font-bold shadow-sm transition-all hover:bg-sky-50">Corporativo</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="mainCatalogGrid">
+                <!-- Itens Presente Perfeito -->
+                <div class="cat-item presente" data-aos="fade-up">
+                    <a href="https://i.imgur.com/cDwkiH9.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/cDwkiH9.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Quadro Decorativo</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="cat-item presente" data-aos="fade-up" data-aos-delay="100">
+                    <a href="https://i.imgur.com/T1ecYIU.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/T1ecYIU.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Relógio Personalizado</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="cat-item presente" data-aos="fade-up" data-aos-delay="200">
+                    <a href="https://i.imgur.com/rsefoHA.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/rsefoHA.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Quadros Memórias</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="cat-item presente" data-aos="fade-up">
+                    <a href="https://i.imgur.com/v620IOi.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/v620IOi.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Brinde Especial</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="cat-item presente" data-aos="fade-up">
+                    <a href="https://i.imgur.com/cjlJk1C.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/cjlJk1C.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Azulejo Personalizado</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="cat-item presente" data-aos="fade-up">
+                    <a href="https://i.imgur.com/Lepyk4v.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/Lepyk4v.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Quadro Arte</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="cat-item presente" data-aos="fade-up">
+                    <a href="https://i.imgur.com/9wAN8RN.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/9wAN8RN.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold">Relógio de Parede II</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Corporativo -->
+                <div class="cat-item corporativo" data-aos="fade-up">
+                    <a href="https://i.imgur.com/PoaBmWS.jpeg" class="glightbox">
+                        <div class="bg-white p-3 rounded-[2rem] shadow-sm hover:shadow-xl transition-all group">
+                            <img src="https://i.imgur.com/PoaBmWS.jpeg" class="w-full aspect-square object-cover rounded-[1.5rem] mb-4">
+                            <div class="p-2 flex justify-between items-center">
+                                <span class="font-bold uppercase text-xs">Serigrafia Corporativa</span>
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- CTA Final no Catálogo -->
+                <a href="https://wa.me/258848181015?text=Olá Akart Gráfica! Vi o vosso catálogo completo e gostaria de fazer uma encomenda personalizada." 
+                   class="flex flex-col items-center justify-center bg-sky-500 rounded-[2rem] p-8 text-white text-center hover:bg-slate-900 transition-all shadow-lg">
+                    <i data-lucide="shopping-bag" class="w-12 h-12 mb-4"></i>
+                    <h4 class="font-bold text-xl">Peça Já o Seu</h4>
+                    <p class="text-sky-100 text-xs mt-2">Clique aqui e fale connosco</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-slate-950 text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-20">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-8">
+                        <img src="https://i.imgur.com/yZ8JCeS.png" alt="Akart Logo" class="h-12 w-auto invert grayscale brightness-0">
+                        <span class="font-extrabold text-2xl tracking-tighter uppercase">AK ART <span class="text-sky-500">GRÁFICA</span></span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm mb-10">Líderes em soluções de impressão e design em Maputo. Infulene "A" - Edifício Sonital Plaza.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center hover:bg-sky-500 transition-all"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center hover:bg-sky-500 transition-all"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center hover:bg-sky-500 transition-all"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-sky-500 uppercase text-xs tracking-widest mb-8">Navegação</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><button onclick="showPage('home')" class="hover:text-white transition">Início</button></li>
+                        <li><button onclick="showPage('sobre')" class="hover:text-white transition">Quem Somos</button></li>
+                        <li><button onclick="showPage('catalogo')" class="hover:text-white transition">Catálogo Completo</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sky-500 uppercase text-xs tracking-widest mb-8">Contactos</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="phone" class="w-4 h-4"></i> +258 84 81 81 015</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="mail" class="w-4 h-4"></i> akartgrafica@outlook.com</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="map-pin" class="w-4 h-4"></i> Sonital Plaza, Infulene A</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-600 font-semibold uppercase tracking-tighter text-center md:text-left">
+                <p>© 2026 Akart Gráfica. Criatividade que Impulsiona Marcas.</p>
+                <p>Desenvolvido em Moçambique</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    <script>
+        // Inicialização
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+        const lightbox = GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+
+        // Popup de Desconto (30 segundos)
+        setTimeout(() => {
+            const modal = document.getElementById('discountModal');
+            modal.style.display = 'flex';
+        }, 30000);
+
+        function closeModal() {
+            document.getElementById('discountModal').style.display = 'none';
+        }
+
+        // Sistema de Troca de Páginas (SPA)
+        function showPage(pageId) {
+            // Esconder todas
+            document.querySelectorAll('.page-container').forEach(p => p.classList.add('hidden-section'));
+            // Mostrar a selecionada
+            document.getElementById('page-' + pageId).classList.remove('hidden-section');
+            
+            // Atualizar links da nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-sky-500');
+                link.classList.add('text-slate-700');
+            });
+            // Encontrar o botão certo
+            const buttons = document.querySelectorAll('.nav-link');
+            buttons.forEach(btn => {
+                if(btn.innerText.toLowerCase().includes(pageId === 'home' ? 'início' : (pageId === 'sobre' ? 'somos' : 'catálogo'))) {
+                    btn.classList.add('text-sky-500');
+                    btn.classList.remove('text-slate-700');
+                }
+            });
+
+            window.scrollTo(0,0);
+            AOS.refresh();
+        }
+
+        // Filtro do Catálogo
+        function filterCatalog(category) {
+            const items = document.querySelectorAll('.cat-item');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('active', 'bg-slate-900', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+                if(btn.innerText.toLowerCase().includes(category) || (category === 'todos' && btn.innerText === 'Todos')) {
+                    btn.classList.add('active', 'bg-slate-900', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-600');
+                }
+            });
+
+            items.forEach(item => {
+                if(category === 'todos' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
